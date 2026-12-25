@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banang lab</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{max-width:860px;margin:0 auto;padding:16px}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 ui-monospace,Consolas,monospace;border:1px solid #8886;border-radius:6px;padding:8px}
+textarea{resize:vertical}
+pre{white-space:pre-wrap;margin:4px 0;background:#8881}
+pre:empty{display:none}
+pre.bad{border-color:#d33}
+.cell{margin:0 0 16px}
+button{padding:6px 12px;margin-right:6px}
+</style>
+<h1>Banang lab</h1>
+<p>Shift+Enter runs a cell. Cells share one session; restart it to redefine a name.</p>
+<div id="cells"></div>
+<button id="add">Add cell</button><button id="reset">Restart session</button><button id="save">Save as Markdown</button>
+<script>
+const key = new URLSearchParams(location.search).get("t");
+const cells = document.getElementById("cells");
+const send = (path, body) => fetch(path, { method: "POST", headers: { "X-Token": key }, body });
+let queue = Promise.resolve();
+
+function add() {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  const code = document.createElement("textarea");
+  code.rows = 4;
+  code.spellcheck = false;
+  const run = document.createElement("button");
+  run.textContent = "Run";
+  const out = document.createElement("pre");
+  const go = () => {
+    queue = queue.then(async () => {
+      out.textContent = "running…";
+      try {
+        const res = await send("/run", code.value);
+        out.textContent = await res.text();
+        out.className = res.ok ? "" : "bad";
+      } catch (e) {
+        out.textContent = "cannot reach bn lab: " + e.message;
+        out.className = "bad";
+      }
+    });
+  };
+  run.onclick = go;
+  code.onkeydown = (e) => {
+    if (e.key === "Enter" && e.shiftKey) {
+      e.preventDefault();
+      go();
+      if (cell === cells.lastChild) add().focus();
+    } else if (e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end");
+    }
+  };
+  cell.append(code, run, out);
+  cells.append(cell);
+  return code;
+}
+
+document.getElementById("add").onclick = () => add().focus();
+document.getElementById("reset").onclick = () => {
+  queue = queue.then(async () => {
+    await send("/reset", "");
+    for (const out of cells.querySelectorAll("pre")) out.textContent = "";
+  });
+};
+document.getElementById("save").onclick = () => {
+  const text = [...cells.querySelectorAll("textarea")]
+    .map((c) => c.value.trim())
+    .filter(Boolean)
+    .map((c) => "```bn\n" + c + "\n```\n")
+    .join("\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+  link.download = "notebook.md";
+  link.click();
+  URL.revokeObjectURL(link.href);
+};
+add().focus();
+</script>

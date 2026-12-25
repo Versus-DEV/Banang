@@ -1,0 +1,6 @@
+type Shape = Circle(r: float) | Square(s: float) | Point
+
+fn area(s: Shape) -> float
+    match s
+        Circle(r) => 3.14159 * r * r
+        Square(x) => x * x

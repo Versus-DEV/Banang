@@ -1,0 +1,9 @@
+fn fib(n)
+    if n < 2
+        return n
+    fib(n - 1) + fib(n - 2)
+
+print(fibb(10))
+print(fib(1, 2))
+print(total)
+total = 5

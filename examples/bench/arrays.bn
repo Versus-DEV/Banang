@@ -1,0 +1,14 @@
+fn square(x)
+    x * x
+
+fn is_even(x)
+    x % 2 == 0
+
+xs = range(1, 300001)
+print(xs |> filter(is_even) |> map(square) |> sum)
+total = 0
+for v in xs
+    total = total + v * 2
+print(total)
+ys = xs * 2 + 1
+print(sum(ys))

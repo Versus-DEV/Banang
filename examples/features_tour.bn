@@ -1,0 +1,53 @@
+# A tour of the v0.0.12 language features
+
+type Shape = Circle(r: float) | Rect(w: float, h: float)
+
+trait Describe
+    fn area(self) -> float
+    fn describe(self)
+        "{name_of(self)}: area {area(self):.2f}"
+
+impl Describe for Shape
+    fn area(self) -> float
+        match self
+            Circle(r) => PI * r * r
+            Rect(w, h) => w * h
+
+fn name_of(s)
+    match s
+        Circle(_) => "circle"
+        Rect(_, _) => "rectangle"
+
+type Account = { owner: str, balance: float }
+
+fn deposit(acc, amount)
+    if amount <= 0.0
+        return Err("deposit must be positive")
+    acc.balance = acc.balance + amount
+    Ok(acc)
+
+fn parse_amount(text)
+    value = try_parse_float(text)?
+    Ok(value)
+
+fn pay(acc, text)
+    amount = parse_amount(text)?
+    deposit(acc, amount)
+
+for shape in [Circle(1.5), Rect(2.0, 3.5)]
+    print(shape.describe())
+
+acct = Account { owner: "Ada", balance: 10.0 }
+for text in ["5.25", "oops", "-3"]
+    match pay(acct, text)
+        Ok(a) => print("ok:", a)
+        Err(e) => print("failed:", e)
+
+counts = {}
+for word in split("the cat saw the other cat and the dog", " ")
+    counts[word] = get_or(counts, word, 0) + 1
+for (word, n) in items(counts)
+    print("{word:<6}{n:>3}")
+
+lo, hi = min([4, 9, 2]), max([4, 9, 2])
+print(lo, hi, (lo, hi), 1..=4, [10, 20, 30, 40][1:3])

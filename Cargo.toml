@@ -1,0 +1,21 @@
+[package]
+name = "banang"
+version = "0.0.19"
+edition = "2021"
+
+[[bin]]
+name = "bn"
+path = "src/main.rs"
+
+[dependencies]
+cranelift-codegen = "=0.104.0"
+cranelift-frontend = "=0.104.0"
+cranelift-module = "=0.104.0"
+cranelift-jit = "=0.104.0"
+cranelift-native = "=0.104.0"
+regex = "=1.10.6"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

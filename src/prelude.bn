@@ -1,0 +1,185 @@
+type Option = Some(value) | None
+type Result = Ok(value) | Err(error)
+
+const PI = 3.141592653589793
+const TAU = 6.283185307179586
+const E = 2.718281828459045
+const INF = 1.0 / 0.0
+const NAN = INF - INF
+
+fn unwrap(r)
+    match r
+        Ok(v) => v
+        Err(e) => panic("called unwrap on Err({e})")
+
+fn unwrap_or(r, d)
+    match r
+        Ok(v) => v
+        Err(_) => d
+
+fn is_ok(r)
+    match r
+        Ok(_) => true
+        Err(_) => false
+
+fn is_err(r)
+    match r
+        Ok(_) => false
+        Err(_) => true
+
+fn map_ok(r, f)
+    match r
+        Ok(v) => Ok(f(v))
+        Err(e) => Err(e)
+
+fn and_then(r, f)
+    match r
+        Ok(v) => f(v)
+        Err(e) => Err(e)
+
+fn to_option(r)
+    match r
+        Ok(v) => Some(v)
+        Err(_) => None
+
+fn unwrap_opt(o)
+    match o
+        Some(v) => v
+        None => panic("called unwrap_opt on None")
+
+fn opt_or(o, d)
+    match o
+        Some(v) => v
+        None => d
+
+fn is_some(o)
+    match o
+        Some(_) => true
+        None => false
+
+fn is_none(o)
+    match o
+        Some(_) => false
+        None => true
+
+fn map_some(o, f)
+    match o
+        Some(v) => Some(f(v))
+        None => None
+
+fn ok_or(o, e)
+    match o
+        Some(v) => Ok(v)
+        None => Err(e)
+
+fn get(xs, i)
+    if i >= 0 and i < len(xs)
+        Some(xs[i])
+    else
+        None
+
+fn first(xs)
+    get(xs, 0)
+
+fn last(xs)
+    get(xs, len(xs) - 1)
+
+fn find_first(xs, f)
+    for x in xs
+        if f(x)
+            return Some(x)
+    None
+
+fn try_parse_int(s)
+    if __can_int(s)
+        Ok(parse_int(s))
+    else
+        Err("cannot parse '{s}' as an int")
+
+fn try_parse_float(s)
+    if __can_float(s)
+        Ok(parse_float(s))
+    else
+        Err("cannot parse '{s}' as a float")
+
+fn map_get<K, V>(m: map[K, V], k: K)
+    if has(m, k)
+        Some(m[k])
+    else
+        None
+
+fn try_read_file(path)
+    __try("read_file", path)
+
+fn try_write_file(path, text)
+    __try("write_file", path, text)
+
+fn try_json_parse(text)
+    __try("json_parse", text)
+
+fn try_http_get(url)
+    __try("http_get", url)
+
+fn try_run_process(cmd, argv)
+    __try("run_process", cmd, argv)
+
+fn enumerate(xs)
+    out = []
+    for i in range(len(xs))
+        out = append(out, (i, xs[i]))
+    out
+
+fn zip(xs, ys)
+    out = []
+    for i in range(min(len(xs), len(ys)))
+        out = append(out, (xs[i], ys[i]))
+    out
+
+fn unique(xs)
+    out = []
+    for x in xs
+        if not contains(out, x)
+            out = append(out, x)
+    out
+
+fn chunks(xs, n)
+    assert(n > 0, "chunks needs a positive size")
+    out = []
+    i = 0
+    while i < len(xs)
+        out = append(out, slice(xs, i, min(i + n, len(xs))))
+        i = i + n
+    out
+
+fn heap_push(h, x)
+    h = append(h, x)
+    i = len(h) - 1
+    while i > 0
+        p = idiv(i - 1, 2)
+        if h[p] <= h[i]
+            break
+        t = h[p]
+        h[p] = h[i]
+        h[i] = t
+        i = p
+    h
+
+fn heap_pop(h)
+    assert(len(h) > 0, "heap_pop of an empty heap")
+    top = h[0]
+    end = h[len(h) - 1]
+    h = slice(h, 0, len(h) - 1)
+    if len(h) > 0
+        h[0] = end
+        i = 0
+        while 2 * i + 1 < len(h)
+            c = 2 * i + 1
+            if c + 1 < len(h) and h[c + 1] < h[c]
+                c = c + 1
+            if h[i] <= h[c]
+                break
+            t = h[c]
+            h[c] = h[i]
+            h[i] = t
+            i = c
+    (top, h)

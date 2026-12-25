@@ -1,0 +1,75 @@
+# Banang syntax tour (everything here parses with the M1 parser)
+
+# --- values and bindings ---
+name = "banang"
+count = 3
+ratio = 0.75
+big = 1_000_000
+ok = true
+let limit: int = 10
+
+# --- output ---
+print("hello", name)
+print("count is", count)
+
+# --- arithmetic, comparison, logic ---
+x = 1 + 2 * 3
+y = (1 + 2) * 3
+same = x == y or not (x != y) and count >= 2
+
+# --- arrays and indexing ---
+xs = [1, 2, 3, 4]
+first = xs[0]
+scaled = xs * 2
+
+# --- functions ---
+fn double(n: int) -> int
+    n * 2
+
+fn fib(n: int) -> int
+    if n < 2
+        return n
+    fib(n - 1) + fib(n - 2)
+
+# --- if / else if / else (an if is also a value) ---
+biggest = if x > y
+    x
+else if x == y
+    y
+else
+    0
+
+# --- loops ---
+i = 0
+while i < 3
+    print(i)
+    i = i + 1
+
+for v in xs
+    print("v =", v)
+
+# --- algebraic data types and match ---
+type Shape = Circle(r: float) | Square(s: float) | Point
+
+fn area(s: Shape) -> float
+    match s
+        Circle(r) => 3.14159 * r * r
+        Square(side) => side * side
+        Point => 0.0
+
+fn describe(n: int) -> str
+    match n
+        0 => "zero"
+        1 | 2 | 3 => "small"
+        _ => "many"
+
+# --- pipes ---
+total = xs |> map(double) |> sum
+
+report = xs
+    |> map(double)
+    |> sum
+
+# --- units of measure (types are parsed now, checked in a later milestone) ---
+fn speed(d: float<m>, t: float<s>) -> float<m/s>
+    d / t

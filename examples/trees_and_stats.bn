@@ -1,0 +1,66 @@
+type Tree = Leaf | Node(left: Tree, val: int, right: Tree)
+
+fn insert(t, v)
+    match t
+        Leaf => Node(Leaf, v, Leaf)
+        Node(l, x, r) =>
+            if v < x
+                Node(insert(l, v), x, r)
+            else
+                Node(l, x, insert(r, v))
+
+fn total(t)
+    match t
+        Leaf => 0
+        Node(l, x, r) => total(l) + x + total(r)
+
+fn depth(t)
+    match t
+        Leaf => 0
+        Node(l, _, r) => 1 + max(depth(l), depth(r))
+
+tree = Leaf
+for v in [5, 3, 8, 1, 4]
+    tree = insert(tree, v)
+print("total", total(tree), "depth", depth(tree))
+
+fn mean(xs)
+    sum(xs) / len(xs)
+
+fn variance(xs)
+    m = mean(xs)
+    sum((xs - m) * (xs - m)) / len(xs)
+
+data = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]
+print("mean {mean(data)} var {variance(data)} sd {sqrt(variance(data))}")
+
+fn collatz(n)
+    steps = 0
+    x = n
+    while x != 1
+        if x % 2 == 0
+            x = idiv(x, 2)
+        else
+            x = 3 * x + 1
+        steps = steps + 1
+    steps
+
+print(collatz(27))
+
+fn greet(name, times)
+    out = ""
+    for i in range(times)
+        out = out + "hi {name} "
+    out
+
+print(greet("bn", 3))
+words = ["pear", "fig", "apple"]
+print(sort(words), len(words), words |> map(len))
+lengths = words |> map(len)
+print(max(lengths), min(lengths))
+fn apply_twice(f, x)
+    f(f(x))
+fn inc(n)
+    n + 1
+print(apply_twice(inc, 5))
+print(apply_twice(sqrt, 16))

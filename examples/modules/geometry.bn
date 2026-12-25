@@ -1,0 +1,12 @@
+const UNIT = 1.0
+
+type Vec2 = { x: float, y: float }
+
+fn length(v)
+    √(v.x² + v.y²)
+
+fn scaled(v, k)
+    Vec2 { x: v.x * k * UNIT, y: v.y * k * UNIT }
+
+fn _private_helper()
+    "not exported"

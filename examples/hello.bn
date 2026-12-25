@@ -1,0 +1,12 @@
+type Shape = Circle(r) | Square(s)
+
+fn area(s) -> float
+    match s
+        Circle(r) => 3.14159 * r * r
+        Square(x) => x * x
+
+prices = [10.0, 20.5, 30.0]
+total = prices * 1.18 |> sum
+
+print("area of a 3x3 square:", area(Square(3.0)))
+print("prices:", prices)

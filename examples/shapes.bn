@@ -1,0 +1,14 @@
+type Shape = Circle(r: float) | Rect(w: float, h: float) | Point
+
+fn area(s: Shape) -> float
+    match s
+        Circle(r) => 3.14159 * r * r
+        Rect(w, h) => w * h
+        Point => 0.0
+
+shapes = [Circle(1.0), Rect(2.0, 3.5), Point]
+for s in shapes
+    print(s, "has area", area(s))
+
+total = shapes |> map(area) |> sum
+print("total area:", total)

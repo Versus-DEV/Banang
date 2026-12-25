@@ -1,0 +1,18 @@
+fn is_even(x)
+    x % 2 == 0
+
+fn square(x)
+    x * x
+
+prices = [10, 20, 30]
+print("with tax:", prices * 1.5)
+print("total:", prices * 2 |> sum)
+
+result = range(1, 11)
+    |> filter(is_even)
+    |> map(square)
+    |> sum
+print("sum of even squares to 10:", result)
+
+print("sorted:", sort([5, 3, 9, 1]))
+print("biggest:", max([5, 3, 9, 1]))

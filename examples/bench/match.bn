@@ -1,0 +1,22 @@
+type Tree = Leaf | Node(left, val, right)
+
+fn insert(t, v)
+    match t
+        Leaf => Node(Leaf, v, Leaf)
+        Node(l, x, r) =>
+            if v < x
+                Node(insert(l, v), x, r)
+            else
+                Node(l, x, insert(r, v))
+
+fn total(t)
+    match t
+        Leaf => 0
+        Node(l, x, r) => total(l) + x + total(r)
+
+t = Leaf
+i = 0
+while i < 3000
+    t = insert(t, (i * 7919) % 3001)
+    i = i + 1
+print(total(t))
